@@ -22,6 +22,16 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.4.8] - 2026-12-02
+
+### Changed
+
+- changed the Go module `github.com/modelcontextprotocol/go-sdk` from `v1.8.0` to `v1.9.0`
+
+### Removed
+
+- removed the prohibited `unit` build tag from the 3 `mcp-server-extended` test files, the CI `go vet` and `go test` steps and `.golangci.yaml`, so a plain `go test ./...`, IDE runs and linters now see all 7 tests (36 with subtests), which an untagged run used to skip as "no test files"
+
 ## [0.4.7] - 2026-11-16
 
 ### Changed
