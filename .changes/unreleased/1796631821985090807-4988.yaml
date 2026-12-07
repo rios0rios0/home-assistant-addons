@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed `AGENTS.md` to state the CI stage rules directly and the test build-tag ban once, and `.github/skills/code-review/SKILL.md` to drop test-naming rules for commands and HTTP controllers this repository does not have'
+time: '2026-12-07T08:23:41.98500133Z'

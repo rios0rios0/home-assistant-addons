@@ -140,9 +140,9 @@ See [Tests](https://github.com/rios0rios0/guide/wiki/Tests).
 
 - **BDD blocks are mandatory.** Every test body carries `// given` / `// when` / `// then`
   delimiting preconditions, the action, and the assertions. A test without them is a finding.
-- **Descriptions follow the layer.** Commands: `"should call <listener> when …"`.
-  Controllers: `"should respond <HTTP_STATUS> when …"`. Services and repositories:
-  `"should … when …"`, with at least one success and one failure case per public method.
+- **Descriptions read `"should … when …"`**, with at least one success and one failure case
+  per public method. This repository has no commands or HTTP controllers; the MCP controller's
+  tests describe the tool's result (e.g. `"should report malformed YAML as an error result"`).
 - **Mock libraries are banned** — the category, not just the names: `testify/mock`,
   `golang/mock`, `mockery`, `go-sqlmock`, `httpmock`, `gock`, Mockito, EasyMock, PowerMock,
   `unittest.mock`, `pytest-mock`, `responses`, `requests-mock`, `jest.mock()` module mocking,
