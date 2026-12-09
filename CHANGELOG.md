@@ -22,6 +22,14 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.4.9] - 2026-12-09
+
+### Changed
+
+- changed the Go module `github.com/modelcontextprotocol/go-sdk` from `v1.9.0` to `v1.9.1`
+- refreshed `AGENTS.md` to state the CI stage rules directly and the test build-tag ban once, and `.github/skills/code-review/SKILL.md` to drop test-naming rules for commands and HTTP controllers this repository does not have
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [0.4.8] - 2026-12-02
 
 ### Changed
