@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'changed the Go modules `github.com/google/jsonschema-go` from `v0.4.3` to `v0.4.4` and `golang.org/x/sys` from `v0.50.0` to `v0.51.0`'
+time: '2026-12-10T09:09:48.058980205Z'
