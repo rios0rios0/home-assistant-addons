@@ -1,5 +1,9 @@
 ARG BUILD_FROM
-FROM docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest AS app-source
+# `docker.stirlingpdf.com` is a vanity proxy that pulls from Docker Hub
+# anonymously on behalf of all its users, so it answers `429 Too Many Requests`
+# whenever their shared allowance runs out. Upstream publishes the same image,
+# with the same `amd64`/`arm64` manifests, to GitHub's registry as well.
+FROM ghcr.io/stirling-tools/stirling-pdf:latest AS app-source
 
 FROM ${BUILD_FROM}
 
