@@ -10,4 +10,4 @@ permissions:
 
 jobs:
   release:
-    uses: rios0rios0/pipelines/.github/workflows/release.yaml@ac783d112710ed71cded089f24e258dc806da87d # main
+    uses: rios0rios0/pipelines/.github/workflows/release.yaml@c6ba7fab04902702627606441429dbf45c9bcc64 # main
