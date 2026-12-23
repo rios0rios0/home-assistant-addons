@@ -22,6 +22,16 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-23
+
+### Added
+
+- added `.github/CODEOWNERS` naming `@rios0rios0` the code owner of every path, so the code-owner review the default branch requires needs the owner's approval
+
+### Fixed
+
+- fixed the `stirling-pdf` build, which failed on both architectures with `429 Too Many Requests` because `docker.stirlingpdf.com` pulls from Docker Hub anonymously for all its users and refuses them once their shared hourly allowance runs out; the add-on now pulls the same image from Docker Hub as `stirlingtools/stirling-pdf`, pinned to `3.6.2` so that `autoupdate` proposes each upstream release as a pull request instead of a rebuild taking it unreviewed
+
 ## [0.4.10] - 2026-12-16
 
 ### Changed

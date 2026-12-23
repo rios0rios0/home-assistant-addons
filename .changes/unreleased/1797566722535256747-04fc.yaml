@@ -1,3 +1,0 @@
-kind: 'Fixed'
-body: 'fixed the `stirling-pdf` build, which failed on both architectures with `429 Too Many Requests` because `docker.stirlingpdf.com` pulls from Docker Hub anonymously for all its users and refuses them once their shared hourly allowance runs out; the add-on now pulls the same image from Docker Hub as `stirlingtools/stirling-pdf`, pinned to `3.6.2` so that `autoupdate` proposes each upstream release as a pull request instead of a rebuild taking it unreviewed'
-time: '2026-12-18T04:05:22.535191863Z'
