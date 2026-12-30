@@ -22,7 +22,7 @@ A curated collection of 19 Home Assistant add-ons providing AI/ML services, prod
 
 | Add-on | Description | Architectures | Stage |
 |--------|-------------|---------------|-------|
-| [Ollama Container](./ollama-container/README.md) | Run large language models locally with privacy-focused inference | amd64, aarch64, armv7 | Stable |
+| [Ollama Container](./ollama-container/README.md) | Run large language models locally with privacy-focused inference | amd64, aarch64 | Stable |
 | [Open WebUI](./open-webui/README.md) | Feature-rich chat UI for LLMs, pairs with Ollama Container | amd64, aarch64 | Experimental |
 | [LocalAI](./localai/README.md) | Drop-in OpenAI API replacement for LLMs, image generation, and embeddings | amd64, aarch64 | Experimental |
 | [OpenCode](./opencode/README.md) | AI coding agent in the terminal, accessible via web browser | amd64, aarch64 | Experimental |
@@ -81,7 +81,7 @@ A curated collection of 19 Home Assistant add-ons providing AI/ML services, prod
 
 All add-ons support **amd64** and **aarch64**. The following also support **armv7**:
 
-- Changedetection.io, Grocy, IT Tools, MCP Server Extended, Ntfy, Ollama Container
+- Changedetection.io, Grocy, IT Tools, MCP Server Extended, Ntfy
 
 ## Contributing
 

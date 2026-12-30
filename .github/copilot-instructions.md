@@ -63,7 +63,7 @@ Each add-on directory must contain a `config.yaml` file following the Home Assis
 - **Common optional fields**: `hassio_api`, `homeassistant`, `host_ipc`, `host_network`, `host_dbus`, `image`, `ingress`, `ingress_port`, `ingress_stream`, `init`, `map`, `options`, `schema`, `ports`, `ports_description`, `stage`
 - **Version format**: Semantic versioning (e.g., `1.0.0`)
 - **Security invariants**: downloads pass `--proto '=https' --proto-redir '=https'`; workflow context values reach `run:` scripts through `env:` rather than `${{ }}` interpolation; every `uses:` is pinned to a full commit SHA (Dependabot bumps them); reusable workflows receive only the secrets they declare.
-- **Supported architectures**: `amd64`, `aarch64`, `armv7` (all add-ons support amd64 and aarch64; several also support armv7). An upstream image without a manifest for a target architecture does not force dropping it: arch-neutral payloads are copied from a `FROM --platform=${BUILDPLATFORM}` stage, and native binaries are compiled from source against `${BUILD_FROM}`.
+- **Supported architectures**: `amd64`, `aarch64`, `armv7` (all add-ons support amd64 and aarch64; several also support armv7). An upstream image without a manifest for a target architecture does not force dropping it: arch-neutral payloads are copied from a `FROM --platform=${BUILDPLATFORM}` stage, and native binaries are either compiled against `${BUILD_FROM}` (see `whisper-cpp`) or fetched from upstream's per-architecture release archive (see `opencode`). Drop an architecture only when upstream has no build for it, and record why next to the `arch` list (see `ollama-container`).
 - **Startup types**: `application`, `services`, `system`, `once`
 - **Stage values**: `stable`, `experimental` (default to `experimental` for new add-ons)
 - **Minimum HA version**: All add-ons require `homeassistant: 2024.6.0`
@@ -151,6 +151,7 @@ The root `repository.json` file contains:
 
 ### Testing
 - Framework: **testify** (`assert` and `require`)
+- Write tests before or alongside code changes
 - Test files carry no build tag (the team's testing standard bans the `unit` tag) and live in external `_test` packages
 - Unit tests call `t.Parallel()` and group scenarios with `t.Run()`
 - Run tests: `go test ./...`
@@ -176,6 +177,7 @@ The root `repository.json` file contains:
 - Method receivers are a one or two letter abbreviation of the type, consistent across the type
 - Entities carry **no struct tags** — JSON tags belong on the response DTOs in `internal/infrastructure/controllers/responses/`
 - Accept interfaces, return structs
+- Dependency injection: Dig, with a `container.go` per layer
 - Use descriptive variable names; formatting is settled by `gofmt`
 
 ### I/O Patterns
@@ -230,7 +232,6 @@ mcp.AddTool(server, &mcp.Tool{
 - Replace external dependencies with the in-memory double in `test/domain/doubles/`
 - Build fixtures with `test/domain/builders/`, not literals
 - Test both success and error paths
-- Test files carry no build tag and live in external `_test` packages
 - Example pattern:
   ```go
   func TestFeature(t *testing.T) {
@@ -351,24 +352,6 @@ Images are published to GHCR: `ghcr.io/rios0rios0/home-assistant-addons/<addon-n
 
 - `<version>` (from `config.yaml`)
 - `latest`
-
-## Best Practices
-
-1. **Minimal changes**: Make surgical, focused changes
-2. **Test-driven**: Write tests before or alongside code changes
-3. **Error handling**: Provide clear error messages
-4. **Context-first**: Pass `context.Context` through every I/O boundary
-5. **Documentation**: Update docs when adding features
-6. **Security**: Never commit tokens or secrets
-
-## Preferred Solutions
-
-- **HTTP Client**: standard library `net/http`
-- **Package Manager**: Go modules
-- **Testing**: testify with in-memory doubles (avoid mocks)
-- **Formatting**: gofmt
-- **Linting**: golangci-lint (see `.golangci.yaml`)
-- **Dependency Injection**: Dig, with a `container.go` per layer
 
 ## Support and Contribution
 

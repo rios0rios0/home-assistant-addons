@@ -35,9 +35,7 @@ Five workflows in `.github/workflows/`:
   - A push to `main`, a tag push, and a manual run without an add-on rebuild **all** add-ons, so every image picks up its base image's security fixes. A pull request builds only the add-ons it changes, plus `mcp-server-extended` (every architecture, with its tests) when it changes `build.yaml` or `_build-addon.yaml`; a change to any other workflow builds nothing.
   - `manifest` runs even when the build matrix reports failure, and publishes an add-on only when every architecture in its `arch[]` produced a digest; otherwise it skips that add-on with a warning. One broken add-on blocks only itself, and a partial architecture set is never published.
 - **`_build-addon.yaml`** — reusable per-arch build (checkout, arch→platform mapping, QEMU *only* when the target differs from the runner, parse `build.yaml`, Docker Buildx build, push digest artifact). PRs build-only, no push. `aarch64` is dispatched to a native `ubuntu-24.04-arm` runner; `amd64` and `armv7` run on `ubuntu-latest`, the latter under QEMU because the ARM hosts do not execute 32-bit ARM.
-- **`claude-mention.yaml`** — Claude Code agent triggered by issue comments, PR review comments, opened/assigned issues, and submitted PR reviews. Delegates to `rios0rios0/pipelines` (`reusable-claude-mention.yaml`).
-- **`claude-review.yaml`** — automated PR review via Claude Code on PR open, sync, reopen, and ready-for-review. Delegates to `rios0rios0/pipelines` (`reusable-claude-review.yaml`).
-- **`release.yaml`** — triggers on push to `main`, delegates to `rios0rios0/pipelines` to create Git tags when version-bump PRs merge.
+- **`claude-mention.yaml`**, **`claude-review.yaml`**, **`release.yaml`** — thin callers of reusable workflows in `rios0rios0/pipelines`; their logic lives there.
 
 ## Common Commands
 
@@ -87,7 +85,7 @@ Do not add a build tag such as `//go:build unit` to test files: the team's testi
 - **Ingress**: most add-ons expose their UI via `ingress: true` + `ingress_port: <port>` rather than publishing host ports.
 - **`rootfs/etc/services.d/<slug>/run`**: the service script runs under S6; `#!/usr/bin/with-contenv bashio` + `bashio::config 'key'` is the standard pattern for reading user-provided options.
 - **Releases**: bump the add-on's `version` in `config.yaml` and any badge in its `README.md` together. The `manifest` job derives both the `<version>` and `latest` tags from `config.yaml`.
-- **Changelog**: the root `CHANGELOG.md` is generated and is not edited by hand -- a repository-level change writes its own fragment under `.changes/unreleased/` with `chlog new --kind <Kind> --body '...'` (see the chlog section below); `mcp-server-extended/` keeps its own nested `CHANGELOG.md` for the Go add-on.
+- **Changelog**: the chlog section below governs the root `CHANGELOG.md`; `mcp-server-extended/` also keeps its own nested `CHANGELOG.md` for the Go add-on.
 - **n8n workflows**: `n8n/workflows/*.json` are importable workflow definitions (not code the container runs). The add-on itself is an upstream-image wrapper; the JSON files are shipped for users to import into their n8n instance.
 
 - **Downloads**: every `curl` in a `Dockerfile` and every download in a workflow passes `--proto '=https' --proto-redir '=https'`, so neither the request nor any redirect hop can fall back to plain HTTP. Copy the flags when adding a new download.
